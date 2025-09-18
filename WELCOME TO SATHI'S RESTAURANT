@@ -1,0 +1,45 @@
+menu = {
+    "1": ("Tiffin", {"Idli":30, "Dosa":50, "Vada":40}),
+    "2": ("Lunch", {"Veg Thali":120, "Non-Veg Thali":150, "Fried Rice":100}),
+    "3": ("Juice", {"Orange Juice":60, "Mango Juice":70, "Lemonade":50}),
+    "4": ("Snacks", {"Samosa":20, "Paneer Pakora":80, "Chaat":40})
+}
+
+total = 0
+order = []
+
+while True:
+    print("\n1.Tiffin 2.Lunch 3.Juice 4.Snacks 5.Show Menu 6.Exit")
+    choice = input("Choose (1-6): ")
+
+    if choice == "6":
+        print("\nOrder Summary:")
+        for item, qty, cost in order:
+            print(f"{qty} x {item} = Rs {cost}")
+        print("Total Price: Rs", total)
+        break
+
+    elif choice == "5":
+        for key, (cat, items) in menu.items():
+            print(f"\n{cat}:")
+            for name, price in items.items():
+                print(f"  {name} - Rs {price}")
+
+    elif choice in menu:
+        cat, items = menu[choice]
+        print(f"\n{cat} Menu:")
+        keys = list(items.keys())
+        for i, item in enumerate(keys, 1):
+            print(f"{i}. {item} - Rs {items[item]}")
+
+        item_no = int(input("Select item number: ")) - 1
+        qty = int(input("Quantity: "))
+        item_name = keys[item_no]
+        cost = items[item_name] * qty
+
+        total += cost
+        order.append((item_name, qty, cost))
+        print(f"Added {qty} x {item_name} = Rs {cost}")
+
+    else:
+        print("Invalid choice")
